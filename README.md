@@ -12,3 +12,7 @@
 ## Publishing
 
 This repository holds the student materials for the whole course group. Follow [CONVENTIONS.md](CONVENTIONS.md) for folder names, course page generation, local testing and publishing.
+
+## Week 08 / Lecture 2 materials
+
+- [Lab sheet (PDF)](week-08/lecture-2-tue/Lab_Sales_DB_Questions.pdf)

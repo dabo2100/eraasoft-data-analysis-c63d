@@ -16,7 +16,7 @@ lectures=[
  dict(n=2,day='TUE',date='15 Dec 2026',title='SQL JOINs',desc='Linking tables with INNER, LEFT, RIGHT, FULL, CROSS and SELF JOIN, then answering sales questions: best branch, seller, product and category.',
   tags=['INNER','LEFT / RIGHT','FULL','CROSS','SELF','JOIN + GROUP BY'],pres=L2+'index.html',slides=slides(L2+'index.html'),
   groups=[('Dataset',[f(L2+'sales_lab.db','sales_lab.db (SQLite): 7 tables','Database'),f(L2+'sales_lab_mysql.sql','sales_lab_mysql.sql (MySQL script)','Script')]),
-          ('Lab',[f(L2+'Lab_Questions_Sales_DB.md','Lab sheet: 20 questions, expected results','Sheet')]),
+          ('Lab',[f(L2+'Lab_Sales_DB_Questions.pdf','Lab sheet: 20 questions, expected results','Sheet')]),
           ('Task',[None])]),
 ]
 def row(r):
@@ -24,6 +24,7 @@ def row(r):
     ic={'Data':'🗂','Database':'🗄','Script':'📜','Sheet':'📝','Slides':'🖥'}[r['kind']]
     btns=''
     if r['open']: btns+=f'<a class="btn ghost" href="{r["path"]}" target="_blank" rel="noopener">Open</a>'
+    elif r['ext']=='PDF': btns+=f'<a class="btn ghost" href="{r["path"]}" target="_blank" rel="noopener">Open</a><a class="btn dl" href="{r["path"]}" download>Download</a>'
     else: btns+=f'<a class="btn dl" href="{r["path"]}" download>Download</a>'
     return f'<li class="row"><span class="ico">{ic}</span><div class="rt"><b>{html.escape(r["label"])}</b><small>{r["ext"]} · {r["size"]}</small></div><div class="acts">{btns}</div></li>'
 def card(l):
@@ -80,14 +81,11 @@ main{{max-width:1120px;margin:0 auto;padding:0 28px 60px}}
 .row{{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#FBFCFE;transition:border-color .2s,background .2s}}.row:hover{{border-color:#BBD0EE;background:#fff}}
 .ico{{width:38px;height:38px;border-radius:11px;background:var(--blue-l);display:grid;place-items:center;font-size:18px;flex:none}}
 .rt{{min-width:0;flex:1}}.rt b{{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}.rt small{{color:var(--mut);font-size:12px}}
-.btn{{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;border-radius:10px;padding:8px 14px;white-space:nowrap;transition:background .2s,color .2s}}
+.acts{{display:flex;gap:8px}}.btn{{display:inline-block;text-decoration:none;font-size:13px;font-weight:700;border-radius:10px;padding:8px 14px;white-space:nowrap;transition:background .2s,color .2s}}
 .btn.dl{{background:var(--blue);color:#fff}}.btn.dl:hover{{background:var(--blue-d)}}.btn.ghost{{border:1.5px solid var(--blue);color:var(--blue)}}.btn.ghost:hover{{background:var(--blue);color:#fff}}
 .row.soon{{border-style:dashed;background:transparent}}.row.soon .ico{{background:#F1F4F9}}.pill{{font-size:12px;font-weight:700;color:var(--gold);background:#FBF5DC;border-radius:999px;padding:5px 12px}}
 footer{{text-align:center;color:var(--mut);font-size:13px;padding:6px 20px 40px}}footer img{{height:26px;opacity:.9;margin-bottom:8px}}
 @media(max-width:860px){{.lecs{{grid-template-columns:1fr}}.wh{{flex-wrap:wrap}}.wr{{margin-left:0;text-align:left}}.bar span{{display:none}}}}
-.lec{{min-width:0}}.lecs{{grid-template-columns:repeat(2,minmax(0,1fr))}}.rt b{{white-space:normal;overflow-wrap:anywhere}}.cta span,.cta small{{overflow-wrap:anywhere}}
-@media(max-width:860px){{.lecs{{grid-template-columns:minmax(0,1fr)}}}}
-@media(max-width:480px){{.lec{{padding:16px}}.top,.row{{flex-wrap:wrap}}.wh{{padding:16px}}.cta{{padding:12px}}}}
 @media(prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style></head><body>
 <header><div class="bar"><img src="assets/eraasoft-logo.png" alt="EraaSoft"><span>Data Analysis · <b>Group C-63-D</b></span></div></header>
